@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Editar Tarefa • TaskFlow</title>
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}"
+  />
+</head>
+<body>
+  <div class="container">
+    <h1>Editar Tarefa</h1>
+    <p class="subtitle">Atualize as informações da sua tarefa</p>
+
+    <form method="POST">
+      <h3>Detalhes da Tarefa</h3>
+
+      <input
+        type="text"
+        name="title"
+        value="{{ task.title }}"
+        required
+      />
+
+      <textarea
+        name="description"
+      >{{ task.description }}</textarea>
+
+      <button type="submit">Salvar Alterações</button>
+    </form>
+
+    <div class="actions">
+      <a href="{{ url_for('routes.home') }}">← Voltar para a lista</a>
+    </div>
+  </div>
+</body>
+</html>

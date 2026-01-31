@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>TaskFlow</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <!-- TOPO: USUÁRIO + LOGOUT -->
+
+      <h1>TaskFlow</h1>
+      <p class="subtitle">Gerenciador de tarefas simples com Flask</p>
+
+      <p class="empty">
+        Olá, {{ current_user.username }} |
+        <a href="{{ url_for('routes.logout') }}">Sair</a>
+      </p>
+
+      <!-- FORMULÁRIO -->
+      <form action="{{ url_for('routes.add_task_form') }}" method="post">
+        <h3>Nova Tarefa</h3>
+
+        <input
+          type="text"
+          name="title"
+          placeholder="Título da tarefa"
+          required
+        />
+
+        <textarea
+          name="description"
+          placeholder="Descrição da tarefa"
+        ></textarea>
+
+        <button type="submit">Adicionar Tarefa</button>
+      </form>
+
+      <!-- LISTA -->
+      {% if tasks %}
+      <ul>
+        {% for task in tasks %}
+        <li class="{% if task.completed %}done{% endif %}">
+          <strong>{{ task.title }}</strong><br />
+          <span>{{ task.description }}</span>
+
+          <div class="actions">
+            <a href="{{ url_for('routes.complete_task', task_id=task.id) }}">
+              {% if task.completed %}↩ Reabrir{% else %}✔ Concluir{% endif %}
+            </a>
+
+            <a href="{{ url_for('routes.edit_task_form', task_id=task.id) }}">
+              ✏ Editar
+            </a>
+
+            <a
+              href="{{ url_for('routes.delete_task', task_id=task.id) }}"
+              class="delete"
+            >
+              🗑 Excluir
+            </a>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="empty">Nenhuma tarefa cadastrada ainda 🚀</p>
+      {% endif %}
+    </div>
+  </body>
+</html>
